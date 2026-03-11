@@ -1,0 +1,35 @@
+# Training Configuration
+output_dir: "./checkpoints/radiology-lora-v1"
+dataset_path: "data/annotated/train_dataset"
+
+# Training hyperparameters
+num_train_epochs: 3
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 4
+warmup_steps: 100
+learning_rate: 0.0002
+lr_scheduler_type: "cosine"
+max_seq_length: 1024
+weight_decay: 0.001
+
+# Precision
+fp16: true
+bf16: false
+
+# Logging & checkpointing
+logging_steps: 50
+eval_steps: 200
+save_steps: 200
+save_total_limit: 3
+load_best_model_at_end: true
+metric_for_best_model: "eval_loss"
+greater_is_better: false
+
+# Experiment tracking
+report_to: "wandb"
+run_name: "radiology-lora-v1"
+
+# Dataset
+dataset_text_field: "training_text"
+packing: false

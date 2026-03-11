@@ -1,0 +1,87 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "▶ Run Current File",
+      "type": "python",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}" }
+    },
+    {
+      "name": "📥 Download Dataset",
+      "type": "python",
+      "request": "launch",
+      "module": "src.data.downloader",
+      "args": ["--no-images"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}" }
+    },
+    {
+      "name": "📄 Parse Reports",
+      "type": "python",
+      "request": "launch",
+      "module": "src.data.parser",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}" }
+    },
+    {
+      "name": "🧹 Clean Dataset",
+      "type": "python",
+      "request": "launch",
+      "module": "src.data.cleaner",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}" }
+    },
+    {
+      "name": "🏷️ Annotate Reports",
+      "type": "python",
+      "request": "launch",
+      "module": "src.data.annotator",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}" }
+    },
+    {
+      "name": "🚂 Train Model",
+      "type": "python",
+      "request": "launch",
+      "module": "src.model.train",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}" }
+    },
+    {
+      "name": "🔍 Run Inference",
+      "type": "python",
+      "request": "launch",
+      "module": "src.model.inference",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}" }
+    },
+    {
+      "name": "📊 Evaluation Report",
+      "type": "python",
+      "request": "launch",
+      "module": "src.evaluation.report",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}" }
+    },
+    {
+      "name": "🔬 Smoke Test",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/tests/test_model_setup.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}" }
+    }
+  ]
+}

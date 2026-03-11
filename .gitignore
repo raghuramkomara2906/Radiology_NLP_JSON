@@ -1,0 +1,29 @@
+# Data (too large for git)
+data/raw/
+data/annotated/
+data/processed/*.tgz
+
+# Model checkpoints
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+.venv/
+
+# Experiment tracking
+wandb/
+runs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

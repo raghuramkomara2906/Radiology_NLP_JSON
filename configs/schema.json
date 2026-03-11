@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "RadiologyReport",
+  "description": "Structured JSON schema for chest X-ray radiology reports",
+  "type": "object",
+  "required": ["modality", "findings", "impression", "urgency", "normal"],
+  "properties": {
+    "modality": {
+      "type": "string",
+      "enum": ["CXR", "CT", "MRI", "US"],
+      "description": "Imaging modality used"
+    },
+    "findings": {
+      "type": "object",
+      "description": "Structured findings extracted from report",
+      "properties": {
+        "lungs":            { "type": ["string", "null"] },
+        "consolidation":    { "type": "boolean" },
+        "pneumothorax":     { "type": "boolean" },
+        "pleural_effusion": { "type": "boolean" },
+        "cardiomegaly":     { "type": "boolean" },
+        "opacity":          { "type": "boolean" },
+        "atelectasis":      { "type": "boolean" },
+        "fracture":         { "type": "boolean" },
+        "edema":            { "type": "boolean" },
+        "nodule":           { "type": "boolean" }
+      },
+      "required": [
+        "consolidation", "pneumothorax", "pleural_effusion",
+        "cardiomegaly", "opacity", "atelectasis"
+      ]
+    },
+    "impression": {
+      "type": "string",
+      "description": "One-sentence clinical impression summary"
+    },
+    "urgency": {
+      "type": "string",
+      "enum": ["routine", "urgent", "critical"],
+      "description": "Clinical urgency level"
+    },
+    "laterality": {
+      "type": ["string", "null"],
+      "enum": ["left", "right", "bilateral", "none", null]
+    },
+    "normal": {
+      "type": "boolean",
+      "description": "True if report explicitly states no abnormalities"
+    }
+  },
+  "additionalProperties": false
+}
