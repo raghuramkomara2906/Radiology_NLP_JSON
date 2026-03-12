@@ -120,7 +120,7 @@ def clean_dataframe(df: pd.DataFrame) -> pd.DataFrame:
         print(f"   Removed {removed_dupes} duplicate reports")
 
     # 6. Add derived columns
-    df["is_normal"]   = df["impression"].apply(detect_normal)
+    df["is_normal"]   = df["impression"].apply(detect_normal).astype(bool)
     df["has_both"]    = df["findings"].ne("") & df["impression"].ne("")
     df["full_report"] = df.apply(
         lambda r: f"FINDINGS: {r['findings']}\nIMPRESSION: {r['impression']}".strip(),
@@ -133,6 +133,8 @@ def clean_dataframe(df: pd.DataFrame) -> pd.DataFrame:
 
     # 8. Final reset
     df = df.reset_index(drop=True)
+    df["is_normal"] = df["is_normal"].astype(bool)
+    df["has_both"]  = df["has_both"].astype(bool)
 
     print(f"\n📊  Cleaning Results:")
     print(f"   Original rows  : {original_len}")

@@ -73,7 +73,7 @@ def annotate_report(report_text: str, client, max_retries: int = 3) -> dict:
     for attempt in range(1, max_retries + 1):
         try:
             response = client.messages.create(
-                model="claude-sonnet-4-20250514",
+                model="claude-haiku-4-5-20251001",
                 max_tokens=500,
                 system=SYSTEM_PROMPT,
                 messages=[{"role": "user", "content": prompt}],
@@ -216,11 +216,14 @@ def build_hf_dataset(
 
     samples = []
     for rec in records:
-        prompt = PROMPT_TEMPLATE.format(report=rec["full_report"])
+        full_report = rec["full_report"] or ""
+        if not isinstance(full_report, str):
+            full_report = ""
+        prompt = PROMPT_TEMPLATE.format(report=full_report)
         label  = json.dumps(rec["label"])
         samples.append({
-            "report_id":     rec["report_id"],
-            "report_text":   rec["full_report"],
+            "report_id":     str(rec["report_id"]),
+            "report_text":   full_report,
             "label_json":    label,
             "prompt":        prompt,
             "training_text": prompt + label,
